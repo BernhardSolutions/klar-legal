@@ -1,18 +1,62 @@
-:root{color-scheme:light dark;--fg:#1b1d22;--muted:#5d6470;--bg:#fbfbfc;--line:#e3e5e9;--mark:#fff1b8;--accent:#3550c8}
-@media (prefers-color-scheme:dark){:root{--fg:#e8eaee;--muted:#9aa1ad;--bg:#0e1117;--line:#252a33;--mark:#5a4a12;--accent:#8ea2ff}}
+/* Design nach den Tokens der App klar. (src/theme/tokens.ts): Modus „tag“ hell, „nacht“ dunkel.
+   Schriften lokal (SIL OFL, siehe fonts/), keine externen Anfragen. */
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/Manrope_400Regular.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/Manrope_600SemiBold.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(fonts/Manrope_700Bold.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(fonts/Outfit_600SemiBold.woff2) format("woff2")}
+
+:root{
+  color-scheme:light dark;
+  --bg1:#F4FAFC;--bg2:#EAF5FA;--bg3:#DDEFF8;
+  --card:#FFFFFF;--text:#0B2233;--muted:#3D5566;--link:#1E6F9F;--line:#E6F1F6;
+  --accent:#DDF1FB;--accentText:#1E6F9F;
+  --shadow:0 8px 22px rgba(11,34,51,.08);
+  --sky1:#0B1626;--sky2:#1E3A56;--frost:#EEF6FA;--ice:#8FD3F4;
+  --radius:22px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg1:#0B1626;--bg2:#0F1C30;--bg3:#132236;
+  --card:#16253A;--text:#EEF6FA;--muted:#A9BCC9;--link:#8FD3F4;--line:#223449;
+  --accent:#1C3A52;--accentText:#8FD3F4;
+  --shadow:0 8px 20px rgba(0,0,0,.28);
+}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:42rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:2rem}
-.brand{font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--fg)}
-.lang a{color:var(--muted);text-decoration:none;margin-left:.75rem}
-.lang a[aria-current]{color:var(--fg);font-weight:600}
-h1{font-size:1.9rem;line-height:1.2;margin:0 0 .25rem}
-h2{font-size:1.15rem;margin:2.25rem 0 .5rem;padding-top:1.25rem;border-top:1px solid var(--line)}
-.meta{color:var(--muted);margin:0 0 1.5rem}
-a{color:var(--accent)}
-mark{background:var(--mark);color:inherit;padding:0 .2em;border-radius:3px}
-.draft{border:1px dashed var(--muted);border-radius:8px;padding:.75rem 1rem;color:var(--muted);font-size:.95rem}
-address{font-style:normal}
-ul{padding-left:1.25rem}
-footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+html{background:var(--bg1)}
+body{margin:0;min-height:100vh;color:var(--text);
+  background:linear-gradient(180deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+  font:400 16px/1.65 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* Kopf: Nachthimmel wie Splash und App-Icon */
+.hero{position:relative;overflow:hidden;color:var(--frost);
+  background:url(assets/stars.svg) 0 0/260px 180px repeat,linear-gradient(180deg,var(--sky1) 0%,#132a42 60%,var(--sky2) 100%);
+  border-radius:0 0 28px 28px}
+.hero-inner{position:relative;max-width:44rem;margin:0 auto;padding:1.25rem 1.25rem 2.25rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--frost)}
+.logo img{display:block;width:34px;height:auto}
+.wordmark{font-family:Outfit,Manrope,sans-serif;font-weight:600;font-size:1.75rem;letter-spacing:-.03em;line-height:1;display:inline-flex;align-items:flex-start}
+.spark{width:.34em;height:.34em;fill:var(--ice);margin-left:.05em;margin-top:.12em}
+.lang{display:flex;gap:.25rem;background:rgba(238,246,250,.1);padding:.25rem;border-radius:999px}
+.lang a{color:#A9BCC9;text-decoration:none;font-weight:600;font-size:.85rem;padding:.3rem .75rem;border-radius:999px}
+.lang a[aria-current]{background:var(--ice);color:var(--sky1)}
+h1{font-family:Outfit,Manrope,sans-serif;font-weight:600;font-size:clamp(2rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 .5rem}
+.meta{margin:0;color:#A9BCC9;font-size:.95rem}
+
+main{max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.note{margin:0 0 1rem;padding:.75rem 1rem;border-radius:16px;background:var(--accent);color:var(--accentText);font-size:.9rem;font-weight:600}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem 1.35rem;margin:0 0 1rem}
+.card:first-of-type{border:1.5px solid var(--accent)}
+h2{font-family:Outfit,Manrope,sans-serif;font-weight:600;font-size:1.2rem;letter-spacing:-.01em;line-height:1.25;margin:0 0 .6rem}
+p{margin:.6rem 0}
+.card > :last-child{margin-bottom:0}
+ul{margin:.6rem 0;padding-left:1.1rem}
+li{margin:.3rem 0}
+li::marker{color:var(--link)}
+strong{font-weight:700}
+address{font-style:normal;color:var(--muted);margin-top:.6rem}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+footer{margin-top:2rem;text-align:center;color:var(--muted);font-size:.9rem}
+footer .wordmark.small{font-size:1rem;color:var(--text);vertical-align:-.1em}
+@media (max-width:480px){.card{padding:1.1rem 1.1rem}.hero{border-radius:0 0 22px 22px}}
